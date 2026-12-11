@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>For Sthandwa Sam ✨</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-cream: #F9F5F0;
+      --card-white: #FFFFFF;
+      --card-soft: #F4ECE4;
+      --espresso: #2D211B;
+      --espresso-light: #6B564B;
+      --terracotta: #C86D51;
+      --terracotta-dark: #B0573C;
+      --blush: #E8C5B8;
+      --gold: #D4A359;
+      --gold-light: #F3E2C6;
+      --shadow: 0 12px 30px rgba(45, 33, 27, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-cream);
+      color: var(--espresso);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Floating sparkles & hearts background */
+    .floating-bg {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .floater {
+      position: absolute;
+      bottom: -30px;
+      font-size: 16px;
+      opacity: 0.35;
+      animation: floatUp linear infinite;
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(0) rotate(0deg) scale(0.8);
+        opacity: 0;
+      }
+      15% {
+        opacity: 0.4;
+      }
+      85% {
+        opacity: 0.35;
+      }
+      100% {
+        transform: translateY(-105vh) rotate(25deg) scale(1.1);
+        opacity: 0;
+      }
+    }
+
+    .app-container {
+      width: 100%;
+      max-width: 440px;
+      padding: 28px 20px 48px;
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    /* Header */
+    .hero-header {
+      text-align: center;
+      padding: 10px 8px 4px;
+      animation: popIn 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .pill-tag {
+      display: inline-block;
+      background: var(--card-soft);
+      color: var(--terracotta);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+      border: 1px solid rgba(200, 109, 81, 0.2);
+    }
+
+    h1 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 36px;
+      line-height: 1.08;
+      font-weight: 700;
+      color: var(--espresso);
+      margin-bottom: 8px;
+    }
+
+    h1 span {
+      color: var(--terracotta);
+      font-style: italic;
+    }
+
+    .subtitle {
+      font-size: 14.5px;
+      color: var(--espresso-light);
+      font-weight: 500;
+    }
+
+    /* Vibe Selector Cards */
+    .vibe-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .vibe-btn {
+      background: var(--card-white);
+      border: 2px solid transparent;
+      border-radius: 22px;
+      padding: 16px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      text-align: left;
+      box-shadow: var(--shadow);
+      cursor: pointer;
+      transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1), border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .vibe-btn:active {
+      transform: scale(0.96);
+    }
+
+    .vibe-btn.active {
+      border-color: var(--terracotta);
+      background: #FFFDFB;
+    }
+
+    .vibe-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .vibe-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 15px;
+      background: var(--card-soft);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 23px;
+      flex-shrink: 0;
+    }
+
+    .vibe-title {
+      font-size: 15.5px;
+      font-weight: 700;
+      color: var(--espresso);
+      margin-bottom: 2px;
+    }
+
+    .vibe-sub {
+      font-size: 12.5px;
+      color: var(--espresso-light);
+      font-weight: 500;
+    }
+
+    .vibe-arrow {
+      color: var(--terracotta);
+      font-weight: 700;
+      font-size: 18px;
+      transition: transform 0.2s ease;
+    }
+
+    .vibe-btn.active .vibe-arrow {
+      transform: rotate(90deg);
+    }
+
+    /* Interactive Stage Card */
+    .stage-card {
+      background: var(--card-white);
+      border-radius: 26px;
+      padding: 24px 20px;
+      box-shadow: var(--shadow);
+      text-align: center;
+      animation: bounceStage 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+      border: 1px solid rgba(45, 33, 27, 0.05);
+    }
+
+    @keyframes bounceStage {
+      0% { opacity: 0; transform: scale(0.92) translateY(10px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    @keyframes popIn {
+      0% { opacity: 0; transform: translateY(-10px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    .stage-badge {
+      display: inline-block;
+      background: var(--gold-light);
+      color: #8A6024;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+
+    .stage-heading {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 29px;
+      font-weight: 700;
+      color: var(--espresso);
+      margin-bottom: 6px;
+    }
+
+    .stage-heading em {
+      color: var(--terracotta);
+      font-style: italic;
+    }
+
+    .stage-desc {
+      font-size: 14px;
+      color: var(--espresso-light);
+      margin-bottom: 18px;
+      font-weight: 500;
+    }
+
+    /* Stress Pop Bubbles */
+    .bubble-arena {
+      background: var(--bg-cream);
+      border-radius: 20px;
+      padding: 18px 14px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      min-height: 140px;
+      align-items: center;
+    }
+
+    .stress-bubble {
+      background: var(--card-white);
+      border: 1.5px solid var(--blush);
+      color: var(--espresso);
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 700;
+      padding: 11px 16px;
+      border-radius: 999px;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(45, 33, 27, 0.06);
+      transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.2s ease;
+    }
+
+    .stress-bubble:active {
+      transform: scale(0.85);
+    }
+
+    .stress-bubble.popped {
+      transform: scale(1.25);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .pop-done-msg {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--terracotta);
+      padding: 12px;
+      animation: bounceStage 0.4s ease;
+    }
+
+    /* Hair / Face Card Hype */
+    .mirror-box {
+      background: linear-gradient(145deg, #FDF8F3, #F5E7DC);
+      border: 2px dashed var(--gold);
+      border-radius: 22px;
+      padding: 20px 16px;
+      margin-bottom: 16px;
+    }
+
+    .mirror-emoji {
+      font-size: 42px;
+      display: block;
+      margin-bottom: 8px;
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.1); }
+    }
+
+    .hype-line {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--espresso);
+      margin-bottom: 4px;
+    }
+
+    .hype-sub {
+      font-size: 13px;
+      color: var(--espresso-light);
+      font-weight: 500;
+    }
+
+    /* Love Generator */
+    .love-box {
+      background: #FDF5F1;
+      border-radius: 20px;
+      padding: 22px 16px;
+      margin-bottom: 16px;
+      min-height: 92px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .love-quote {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 25px;
+      font-weight: 700;
+      font-style: italic;
+      color: var(--espresso);
+      line-height: 1.25;
+      transition: transform 0.25s ease;
+    }
+
+    .action-btn {
+      width: 100%;
+      background: var(--terracotta);
+      color: #FFFFFF;
+      border: none;
+      border-radius: 16px;
+      padding: 14px 20px;
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(200, 109, 81, 0.28);
+      transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.2s ease;
+    }
+
+    .action-btn:active {
+      transform: scale(0.96);
+      background: var(--terracotta-dark);
+    }
+
+    /* J. Cole Finale Card */
+    .finale-card {
+      background: var(--espresso);
+      color: #FDF9F4;
+      border-radius: 26px;
+      padding: 24px 20px;
+      text-align: center;
+      box-shadow: 0 16px 34px rgba(45, 33, 27, 0.22);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .finale-pill {
+      display: inline-block;
+      background: rgba(212, 163, 89, 0.2);
+      color: var(--gold);
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.6px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+      border: 1px solid rgba(212, 163, 89, 0.35);
+    }
+
+    .finale-title {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 30px;
+      font-weight: 700;
+      line-height: 1.12;
+      margin-bottom: 14px;
+    }
+
+    .finale-title em {
+      color: var(--gold);
+      font-style: italic;
+    }
+
+    .gold-btn {
+      width: 100%;
+      background: linear-gradient(135deg, #E2B46B, #C89344);
+      color: var(--espresso);
+      border: none;
+      border-radius: 16px;
+      padding: 14px 20px;
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 8px 22px rgba(212, 163, 89, 0.3);
+      transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .gold-btn:active {
+      transform: scale(0.96);
+    }
+
+    .pass-reveal {
+      margin-top: 16px;
+      padding-top: 16px;
+      border-top: 1px dashed rgba(253, 249, 244, 0.22);
+      font-size: 14px;
+      line-height: 1.45;
+      color: #F3E6D8;
+      font-weight: 600;
+      animation: bounceStage 0.4s ease;
+    }
+
+    /* Confetti burst */
+    .burst-particle {
+      position: fixed;
+      pointer-events: none;
+      font-size: 20px;
+      z-index: 999;
+      animation: burstFly 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes burstFly {
+      0% {
+        transform: translate(0, 0) scale(0.6);
+        opacity: 1;
+      }
+      100% {
+        transform: translate(var(--tx), var(--ty)) rotate(var(--rot)) scale(1.25);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="floating-bg" id="floatingBg"></div>
+
+  <main class="app-container">
+    <!-- Header -->
+    <header class="hero-header">
+      <div class="pill-tag">✨ Emergency Pick-Me-Up</div>
+      <h1>Hey <span>Sthandwa sam</span> 🤎</h1>
+      <p class="subtitle">Pick your current mood below, Baba 👇🏽</p>
+    </header>
+
+    <!-- 3 Mood Buttons -->
+    <section class="vibe-list">
+      <button class="vibe-btn active" onclick="selectMode('work', this)">
+        <div class="vibe-left">
+          <div class="vibe-icon">😤</div>
+          <div>
+            <div class="vibe-title">Work is doing the most</div>
+            <div class="vibe-sub">Tap to destroy the work vibes</div>
+          </div>
+        </div>
+        <span class="vibe-arrow">→</span>
+      </button>
+
+      <button class="vibe-btn" onclick="selectMode('hair', this)">
+        <div class="vibe-left">
+          <div class="vibe-icon">🙄</div>
+          <div>
+            <div class="vibe-title">My hair is acting up</div>
+            <div class="vibe-sub">Emergency face-card inspection</div>
+          </div>
+        </div>
+        <span class="vibe-arrow">→</span>
+      </button>
+
+      <button class="vibe-btn" onclick="selectMode('love', this)">
+        <div class="vibe-left">
+          <div class="vibe-icon">🥺</div>
+          <div>
+            <div class="vibe-title">I just need love</div>
+            <div class="vibe-sub">Instant kisses &amp; spoiling</div>
+          </div>
+        </div>
+        <span class="vibe-arrow">→</span>
+      </button>
+    </section>
+
+    <!-- Dynamic Interactive Card -->
+    <section class="stage-card" id="stageCard"></section>
+
+    <!-- J. Cole Weekend Pass -->
+    <section class="finale-card">
+      <div class="finale-pill">WEEKEND MODE: J. COLE 🎤🔥</div>
+      <h2 class="finale-title">Ready to shut it down, <em>Love</em>?</h2>
+      <button class="gold-btn" id="passBtn" onclick="claimPass(event)">
+        Tap to unlock your Weekend Pass ✨
+      </button>
+      <div class="pass-reveal" id="passReveal" style="display: none;">
+        One bad day can't stop J. Cole weekend, Sthandwa sam. Go and have fun with your friends! 🥂✨
+      </div>
+    </section>
+  </main>
+
+  <script>
+    // Background ambient floaters
+    const bg = document.getElementById('floatingBg');
+    const floatIcons = ['✨', '🤎', '💫', '🤍', '🌸'];
+    for (let i = 0; i < 14; i++) {
+      const el = document.createElement('span');
+      el.className = 'floater';
+      el.textContent = floatIcons[i % floatIcons.length];
+      el.style.left = Math.random() * 95 + '%';
+      el.style.animationDuration = (9 + Math.random() * 10) + 's';
+      el.style.animationDelay = (Math.random() * 8) + 's';
+      bg.appendChild(el);
+    }
+
+    // Burst effect helper
+    function triggerBurst(x, y, emojis = ['🤎', '✨', '😘', '🔥']) {
+      for (let i = 0; i < 10; i++) {
+        const p = document.createElement('span');
+        p.className = 'burst-particle';
+        p.textContent = emojis[i % emojis.length];
+        p.style.left = x + 'px';
+        p.style.top = y + 'px';
+        const angle = (Math.PI * 2 * i) / 10 + (Math.random() * 0.4);
+        const dist = 55 + Math.random() * 65;
+        p.style.setProperty('--tx', Math.cos(angle) * dist + 'px');
+        p.style.setProperty('--ty', Math.sin(angle) * dist - 20 + 'px');
+        p.style.setProperty('--rot', (Math.random() * 180 - 90) + 'deg');
+        document.body.appendChild(p);
+        setTimeout(() => p.remove(), 900);
+      }
+    }
+
+    // State data
+    let poppedCount = 0;
+    const totalBubbles = 5;
+
+    const hairHypes = [
+      { emoji: '👑', line: 'Face card never declines, Love!', sub: 'Hair is temporary. That beauty is permanent.' },
+      { emoji: '🔥', line: 'Still the baddest in the room, Mntuwam.', sub: 'Zero notes. 10/10 effortless.' },
+      { emoji: '😍', line: 'Wait until the weekend lights hit you, Baba!', sub: 'J. Cole might stop the show just to stare.' },
+      { emoji: '💅🏽', line: 'You make every style look expensive, Sthandwa sam.', sub: 'Stop overthinking it—you look stunning.' }
+    ];
+    let hairIndex = 0;
+
+    const loveNotes = [
+      'My everyday crush 🥰',
+      'ndiyakuthanda ne 😘',
+      'Deep breath, Sthandwa sam. I got you 🤎',
+      'Sending 1,000 forehead kisses, Baba 💋',
+      'You’re doing amazing, Love ✨'
+    ];
+    let loveIndex = 0;
+
+    function selectMode(mode, btnEl) {
+      document.querySelectorAll('.vibe-btn').forEach(b => b.classList.remove('active'));
+      if (btnEl) btnEl.classList.add('active');
+
+      const stage = document.getElementById('stageCard');
+      stage.style.animation = 'none';
+      stage.offsetHeight; // trigger reflow
+      stage.style.animation = 'bounceStage 0.45s cubic-bezier(0.34, 1.56, 0.64, 1)';
+
+      if (mode === 'work') {
+        poppedCount = 0;
+        stage.innerHTML = `
+          <div class="stage-badge">💥 Stress Pop Mini-Game</div>
+          <h3 class="stage-heading">Pop them all, <em>baba!</em></h3>
+          <p class="stage-desc">Tap a bubble to delete your work stress 👇🏽</p>
+          <div class="bubble-arena" id="bubbleArena">
+            <button class="stress-bubble" onclick="popBubble(event, this)">Emails 📧</button>
+            <button class="stress-bubble" onclick="popBubble(event, this)">Meetings 🥱</button>
+            <button class="stress-bubble" onclick="popBubble(event, this)">Deadlines ⏰</button>
+            <button class="stress-bubble" onclick="popBubble(event, this)">To-Do List 📝</button>
+            <button class="stress-bubble" onclick="popBubble(event, this)">Boss Mode 💼</button>
+          </div>
+        `;
+      } else if (mode === 'hair') {
+        const item = hairHypes[hairIndex];
+        stage.innerHTML = `
+          <div class="stage-badge">🪞 Official Hype Check</div>
+          <h3 class="stage-heading">Stop playing, <em>Love!</em></h3>
+          <p class="stage-desc">Fact check from someone obsessed with you:</p>
+          <div class="mirror-box" id="mirrorBox">
+            <span class="mirror-emoji">${item.emoji}</span>
+            <div class="hype-line">${item.line}</div>
+            <div class="hype-sub">${item.sub}</div>
+          </div>
+          <button class="action-btn" onclick="nextHairHype(event)">Another reminder ✨</button>
+        `;
+      } else if (mode === 'love') {
+        loveIndex = 0;
+        stage.innerHTML = `
+          <div class="stage-badge">💘 Love &amp; Spoil Generator</div>
+          <h3 class="stage-heading">Come here <em>mntuwam</em></h3>
+          <div class="love-box">
+            <div class="love-quote" id="loveQuote">${loveNotes[0]}</div>
+          </div>
+          <button class="action-btn" onclick="nextLoveNote(event)">Tap for kisses 😘</button>
+        `;
+      }
+    }
+
+    function popBubble(e, btn) {
+      if (btn.classList.contains('popped')) return;
+      btn.classList.add('popped');
+      triggerBurst(e.clientX, e.clientY, ['💥', '✨', '🤎']);
+      poppedCount++;
+
+      if (poppedCount >= totalBubbles) {
+        setTimeout(() => {
+          const arena = document.getElementById('bubbleArena');
+          if (arena) {
+            arena.innerHTML = `
+              <div class="pop-done-msg">
+                All gone, Mntuwam! 🎉<br/>
+                <span style="font-size:13px; color:#6B564B; font-weight:500;">Clock out mentally. Weekend starts now ✨</span>
+              </div>
+            `;
+          }
+        }, 260);
+      }
+    }
+
+    function nextHairHype(e) {
+      hairIndex = (hairIndex + 1) % hairHypes.length;
+      const item = hairHypes[hairIndex];
+      const box = document.getElementById('mirrorBox');
+      box.innerHTML = `
+        <span class="mirror-emoji">${item.emoji}</span>
+        <div class="hype-line">${item.line}</div>
+        <div class="hype-sub">${item.sub}</div>
+      `;
+      triggerBurst(e.clientX, e.clientY, ['👑', '🔥', '✨']);
+    }
+
+    function nextLoveNote(e) {
+      loveIndex = (loveIndex + 1) % loveNotes.length;
+      const q = document.getElementById('loveQuote');
+      q.style.transform = 'scale(0.92)';
+      setTimeout(() => {
+        q.textContent = loveNotes[loveIndex];
+        q.style.transform = 'scale(1)';
+      }, 120);
+      triggerBurst(e.clientX, e.clientY, ['😘', '🤎', '💋', '🥰']);
+    }
+
+    function claimPass(e) {
+      const btn = document.getElementById('passBtn');
+      const reveal = document.getElementById('passReveal');
+      btn.textContent = 'Weekend Pass Claimed! 🥂✨';
+      reveal.style.display = 'block';
+      triggerBurst(e.clientX, e.clientY, ['🎤', '🔥', '🥂', '✨', '🤎']);
+    }
+
+    // Initialize default view
+    selectMode('work', document.querySelector('.vibe-btn'));
+  </script>
+</body>
+</html>
